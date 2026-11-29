@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffdf9">
+  <title>Merry Christmas My Love!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #26352d;
+      --muted: #788078;
+      --red: #a9443d;
+      --green: #466653;
+      --paper: #fffdf9;
+      --line: #eee9df;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, #f8eee4 0 2px, transparent 3px),
+        radial-gradient(circle at 92% 20%, #edf3ec 0 3px, transparent 4px),
+        var(--paper);
+      font-family: "Caveat", cursive;
+    }
+
+    .side-lights {
+      position: fixed;
+      z-index: 20;
+      top: 18px;
+      bottom: 18px;
+      width: 68px;
+      pointer-events: none;
+    }
+
+    .side-lights-left { left: 6px; }
+    .side-lights-right { right: 6px; }
+
+    .side-lights i {
+      position: absolute;
+      left: 50%;
+      width: 8px;
+      height: 11px;
+      border-radius: 50%;
+      background: #d9b75c;
+      box-shadow: 0 0 9px 2px rgb(217 183 92 / 50%);
+      animation: twinkle 3.8s ease-in-out infinite;
+    }
+
+    .side-lights i:nth-child(1) { top: 3%; left: 58%; animation-delay: -.3s; }
+    .side-lights i:nth-child(2) { top: 12%; left: 30%; animation-delay: -1.9s; }
+    .side-lights i:nth-child(3) { top: 21%; left: 62%; animation-delay: -.8s; }
+    .side-lights i:nth-child(4) { top: 30%; left: 34%; animation-delay: -2.7s; }
+    .side-lights i:nth-child(5) { top: 39%; left: 63%; animation-delay: -1.4s; }
+    .side-lights i:nth-child(6) { top: 48%; left: 29%; animation-delay: -3.2s; }
+    .side-lights i:nth-child(7) { top: 57%; left: 60%; animation-delay: -.6s; }
+    .side-lights i:nth-child(8) { top: 66%; left: 32%; animation-delay: -2.1s; }
+    .side-lights i:nth-child(9) { top: 75%; left: 62%; animation-delay: -3.5s; }
+    .side-lights i:nth-child(10) { top: 84%; left: 34%; animation-delay: -1.1s; }
+    .side-lights i:nth-child(11) { top: 93%; left: 58%; animation-delay: -2.4s; }
+
+    button { font: inherit; }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .twinkle-lights {
+      position: relative;
+      height: 24px;
+      margin-bottom: -24px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .twinkle-lights::before {
+      position: absolute;
+      top: 7px;
+      right: 0;
+      left: 0;
+      height: 8px;
+      border-top: 1px solid rgb(129 104 49 / 38%);
+      border-radius: 50%;
+      content: "";
+      transform: translateY(-2px);
+    }
+
+    .twinkle-lights i {
+      position: absolute;
+      top: 3px;
+      width: 7px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d9b75c;
+      box-shadow: 0 0 8px 2px rgb(217 183 92 / 48%);
+      animation: twinkle 3.8s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    .twinkle-lights i:nth-child(1) { left: 4%; animation-delay: -.4s; }
+    .twinkle-lights i:nth-child(2) { left: 13%; animation-delay: -2.2s; }
+    .twinkle-lights i:nth-child(3) { left: 23%; animation-delay: -.9s; }
+    .twinkle-lights i:nth-child(4) { left: 34%; animation-delay: -3.1s; }
+    .twinkle-lights i:nth-child(5) { left: 45%; animation-delay: -1.5s; }
+    .twinkle-lights i:nth-child(6) { left: 56%; animation-delay: -2.7s; }
+    .twinkle-lights i:nth-child(7) { left: 67%; animation-delay: -.6s; }
+    .twinkle-lights i:nth-child(8) { left: 78%; animation-delay: -2s; }
+    .twinkle-lights i:nth-child(9) { left: 89%; animation-delay: -3.4s; }
+    .twinkle-lights i:nth-child(10) { left: 96%; animation-delay: -1.1s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .42; filter: brightness(.85); }
+      50% { opacity: 1; filter: brightness(1.18); box-shadow: 0 0 12px 3px rgb(217 183 92 / 62%); }
+    }
+
+    .brand {
+      color: var(--green);
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .header-note {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    main { padding: 76px 0 64px; }
+
+    .intro {
+      max-width: 650px;
+      margin: 0 auto 46px;
+      text-align: center;
+    }
+
+    .title-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .title-wrap::before,
+    .title-wrap::after {
+      position: absolute;
+      top: 50%;
+      width: clamp(42px, 7vw, 58px);
+      height: clamp(38px, 6vw, 50px);
+      border: 2px solid #355744;
+      border-radius: 4px;
+      background:
+        linear-gradient(90deg, transparent 42%, #d0ad55 42% 58%, transparent 58%),
+        linear-gradient(145deg, #557963, #3c604b);
+      box-shadow: 0 7px 14px rgb(38 53 45 / 14%);
+      content: "";
+      transform: translateY(-54%);
+    }
+
+    .title-wrap::before {
+      right: calc(100% + 14px);
+      transform: translateY(-54%) rotate(-7deg);
+    }
+
+    .title-wrap::after {
+      left: calc(100% + 14px);
+      transform: translateY(-54%) rotate(7deg);
+    }
+
+    .title-wrap::before,
+    .title-wrap::after {
+      box-shadow:
+        inset 0 0 0 1px rgb(255 255 255 / 12%),
+        0 7px 14px rgb(38 53 45 / 14%);
+    }
+
+    .title-wrap {
+      --present-size: clamp(42px, 7vw, 58px);
+    }
+
+    .gift-bow {
+      position: absolute;
+      z-index: 2;
+      top: -13px;
+      width: 30px;
+      height: 14px;
+      pointer-events: none;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      position: absolute;
+      bottom: 0;
+      width: 16px;
+      height: 11px;
+      border: 2px solid #b69643;
+      background: #d8bd70;
+      content: "";
+    }
+
+    .gift-bow::before {
+      left: 0;
+      border-radius: 12px 5px 12px 5px;
+      transform: rotate(20deg);
+    }
+
+    .gift-bow::after {
+      right: 0;
+      border-radius: 5px 12px 5px 12px;
+      transform: rotate(-20deg);
+    }
+
+    .gift-bow-left { right: calc(100% + 14px + (var(--present-size) - 30px) / 2); }
+    .gift-bow-right { left: calc(100% + 14px + (var(--present-size) - 30px) / 2); }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--red);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 7vw, 72px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.05;
+    }
+
+    .intro-copy {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 21px;
+      line-height: 1.4;
+    }
+
+    .daily-verse {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto 42px;
+      min-height: 230px;
+      padding: 23px 270px 23px 30px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: rgb(255 255 255 / 62%);
+      text-align: center;
+    }
+
+    .nativity-image {
+      position: absolute;
+      top: 50%;
+      right: 24px;
+      width: 220px;
+      height: auto;
+      border-radius: 3px;
+      box-shadow: 0 5px 14px rgb(70 58 38 / 10%);
+      transform: translateY(-50%);
+    }
+
+    .verse-reference {
+      margin: 0;
+      color: var(--green);
+      font-size: 27px;
+      font-weight: 700;
+    }
+
+    .verse-text {
+      margin: 9px 0 0;
+      font-size: clamp(24px, 3.5vw, 32px);
+      line-height: 1.3;
+    }
+
+    .verse-translation {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
+      gap: 18px;
+    }
+
+    .photo-card {
+      position: relative;
+      display: block;
+      min-height: 320px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 8px 24px rgb(52 48 36 / 5%);
+      perspective: 1200px;
+    }
+
+    .photo-card:nth-child(1),
+    .photo-card:nth-child(6) { transform: rotate(-1.4deg) translateY(7px); }
+
+    .photo-card:nth-child(2),
+    .photo-card:nth-child(7) { transform: rotate(1deg) translateY(-3px); }
+
+    .photo-card:nth-child(3) { transform: rotate(.8deg) translateY(9px); }
+
+    .photo-card:nth-child(4),
+    .photo-card:nth-child(8) { transform: rotate(-.8deg) translateY(-5px); }
+
+    .photo-card:nth-child(5) { transform: rotate(1.2deg) translateY(5px); }
+
+    .card-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 5px;
+      transform-style: preserve-3d;
+      transition: transform .75s cubic-bezier(.2,.65,.25,1);
+    }
+
+    .photo-card.is-flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 5px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-front {
+      border: 8px solid #fffaf1;
+      background: #fffaf1;
+      box-shadow:
+        inset 0 0 0 2px #d8c48f,
+        inset 0 0 0 5px #466653;
+    }
+
+    .card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .photo-card:hover .card-front img,
+    .photo-card:focus-visible .card-front img { transform: scale(1.045); }
+
+    .photo-card:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+    }
+
+    .card-caption {
+      position: absolute;
+      z-index: 1;
+      right: 20px;
+      bottom: 19px;
+      left: 20px;
+      color: white;
+    }
+
+    .card-caption small {
+      display: block;
+      margin-bottom: 6px;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .card-caption span { font-size: 27px; }
+
+    .card-back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 34px;
+      border: 1px solid #e7dfd1;
+      background:
+        radial-gradient(circle at 18px 18px, rgb(169 68 61 / 10%) 0 2px, transparent 3px),
+        #fffaf1;
+      transform: rotateY(180deg);
+      text-align: center;
+    }
+
+    .card-back::before {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgb(70 102 83 / 20%);
+      border-radius: 3px;
+      content: "";
+    }
+
+    .card-message {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(21px, 2.4vw, 27px);
+      line-height: 1.28;
+    }
+
+    .hint {
+      margin: 30px 0 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .hint span { color: var(--red); }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 23px 0 30px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    footer span { color: var(--red); }
+
+    dialog {
+      width: min(440px, calc(100% - 32px));
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      padding: 38px 34px 30px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 20px 70px rgb(28 36 29 / 20%);
+      text-align: center;
+    }
+
+    dialog::backdrop { background: rgb(26 36 29 / 48%); }
+
+    .message-sparkle { color: var(--red); font-size: 22px; }
+    dialog h2 { margin: 12px 0; font-size: 38px; font-weight: 500; }
+    dialog p { color: var(--muted); font-size: 25px; line-height: 1.35; }
+
+    .close-button {
+      margin-top: 14px;
+      min-height: 44px;
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 3px;
+      color: white;
+      background: var(--green);
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    .close-button:hover { background: #354f3e; }
+
+    @media (max-width: 760px) {
+      main { padding-top: 56px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+      .photo-card { min-height: 270px; }
+      .photo-card:nth-child(n) { transform: none; }
+      .side-lights { width: 36px; }
+      .side-lights-left { left: 0; }
+      .side-lights-right { right: 0; }
+    }
+
+    @media (max-width: 500px) {
+      .page {
+        width: min(calc(100% - 28px - env(safe-area-inset-left) - env(safe-area-inset-right)), 420px);
+      }
+
+      .title-wrap::before { right: calc(100% + 7px); }
+      .title-wrap::after { left: calc(100% + 7px); }
+
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding: calc(20px + env(safe-area-inset-top)) 0 18px;
+      }
+
+      .brand { font-size: 13px; }
+      .header-note { font-size: 12px; }
+      main { padding: 40px 0 48px; }
+      .intro { margin-bottom: 32px; }
+      h1 { font-size: clamp(38px, 11vw, 48px); }
+      .intro-copy { font-size: 19px; }
+      .daily-verse {
+        margin-bottom: 32px;
+        padding: 20px 18px;
+        text-align: center;
+      }
+      .nativity-image {
+        position: static;
+        width: 180px;
+        margin: 14px auto 0;
+        transform: none;
+      }
+      .verse-reference { font-size: 25px; }
+      .verse-text { font-size: 25px; }
+      .gallery { grid-template-columns: 1fr; gap: 14px; }
+      .photo-card {
+        min-height: 250px;
+        aspect-ratio: 4 / 3;
+      }
+      .card-caption { right: 16px; bottom: 16px; left: 16px; }
+      .card-caption span { font-size: 24px; }
+      .hint { line-height: 1.6; }
+      footer {
+        flex-wrap: wrap;
+        padding-bottom: calc(24px + env(safe-area-inset-bottom));
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .card-back { padding: 26px 22px; }
+      .card-message { font-size: 21px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="side-lights side-lights-left" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="side-lights side-lights-right" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="page">
+    <div class="twinkle-lights" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <header>
+      <div class="brand">✳ Christmas keepsake</div>
+      <div class="header-note">Made with extra love</div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A season to remember</p>
+        <div class="title-wrap">
+          <span class="gift-bow gift-bow-left" aria-hidden="true"></span>
+          <h1 id="page-title">Merry Christmas My Love</h1>
+          <span class="gift-bow gift-bow-right" aria-hidden="true"></span>
+        </div>
+        <p class="intro-copy">For our first Christmas together, I thought it would be fitting to put these together.<br>Tap a photo to flip it over and read a little note.</p>
+      </section>
+
+      <section class="daily-verse" aria-labelledby="verse-reference">
+        <p class="verse-reference" id="verse-reference"></p>
+        <blockquote class="verse-text" id="verse-text"></blockquote>
+        <p class="verse-translation">King James Version</p>
+        <img class="nativity-image" src="images/nativity-scene-clean.webp" alt="Watercolor nativity scene with Mary, Joseph, and baby Jesus">
+      </section>
+
+      <section class="gallery" aria-label="Christmas photo memories">
+        <button class="photo-card" type="button" aria-label="Flip photo 1 to read its message" aria-pressed="false">
+          <span class="card-inner">
+            <span class="card-face card-front">
+              <img src="images/photo1.jpeg" alt="Two people smiling together outdoors">
+              <span class="card-caption"><small>July 27, 2026</small><span>Princeton</span></span>
+            </span>
+            <span class="card-face card-back"><span class="card-message">You are so incredibly handsome it's actually not real. I miss this smile daily.</span></span>
+          </span>
+        </button>
+        <button class="photo-card" type="button" aria-label="Flip photo 2 to read its message" aria-pressed="false">
+          <span class="card-inner">
+            <span class="card-face card-front">
+              <img src="images/photo2.jpeg" alt="Two people together at church">
+              <span class="card-caption"><small>July 26, 2027</small><span>Jacob's Well</span></span>
+            </span>
+            <span class="card-face card-back"><span class="card-message">Going to church together for the first time feels so special to look back on but also makes me so excited for the future. (You also look perfect in this)</span></span>
+          </span>
+        </button>
+        <button class="photo-card" type="button" aria-label="Flip photo 3 to read its message" aria-pressed="false">
+          <span class="card-inner">
+            <span class="card-face card-front">
+              <img src="images/photo3.jpeg" alt="A couple in a memorable moment">
+              <span class="card-caption"><small>July 25, 2026</small><span>69 Guilden</span></span>
+            </span>
+            <span class="card-face card-back"><span class="card-message">What an insane photo to look back on. SO many things have changed. Being with you has only become more natural and I am so thankful for that and you.</span></span>
+          </span>
+        </button>
+        <button class="photo-card" type="button" aria-label="Flip photo 4 to read its message" aria-pressed="false">
+          <span class="card-inner">
+            <span class="card-face card-front">
+              <img src="images/photo4.jpeg" alt="Two people smiling together">
+              <span class="card-caption"><small>August 2, 2026</small><span>New York City</span></span>
+            </span>
+            <span class="card-face card-back"><span class="card-message">We're freaking cute. I am so glad I got to spend an entire day with you in one of my favorite cities, you made it so much more special.</span></span>
+          </span>
+        </button>
+        <button class="photo-card" type="button" aria-label="Flip photo 5 to read its message" aria-pressed="false">
+          <span class="card-inner">
+            <span class="card-face card-front">
+              <img src="images/photo5.jpeg" alt="Two people together">
+              <span class="card-caption"><small>July 27, 2026</small><span>Princeton</span></span>
+            </span>
+            <span class="card-face card-back"><span class="card-message">Again. A prince. You look so incredible here and I can't wait to have more like these.</span></span>
+          </span>
+        </button>
+        <button class="photo-card" type="button" aria-label="Flip photo 6 to read its message" aria-pressed="false">
+          <span class="card-inner">
+            <span class="card-face card-front">
+              <img src="images/photo6.jpeg" alt="Two people smiling happily together">
+              <span class="card-caption"><small>August 2, 2026</small><span>New York City</span></span>
+            </span>
+            <span class="card-face card-back"><span class="card-message">Look at those happy faces! You are just so special to me and I love how willing you are to love me loudly, you are my dream man.</span></span>
+          </span>
+        </button>
+        <button class="photo-card" type="button" aria-label="Flip photo 7 to read its message" aria-pressed="false">
+          <span class="card-inner">
+            <span class="card-face card-front">
+              <img src="images/photo7.jpeg" alt="A view of two people spending time together">
+              <span class="card-caption"><small>July 27, 2026</small><span>Princeton</span></span>
+            </span>
+            <span class="card-face card-back"><span class="card-message">This photo can be easily overlooked, but if you zoom in closer, you can see two people who delight in each other's presence enough to waste time doing nothing. My favorite.</span></span>
+          </span>
+        </button>
+        <button class="photo-card" type="button" aria-label="Flip photo 8 to read its message" aria-pressed="false">
+          <span class="card-inner">
+            <span class="card-face card-front">
+              <img src="images/photo8.jpeg" alt="Two people outdoors together">
+              <span class="card-caption"><small>July 31, 2026</small><span>Motley Crue Concert</span></span>
+            </span>
+            <span class="card-face card-back"><span class="card-message">MOTLEY CRUE!! This photo is just a testament to how willing you are to step into my world and my interests and adapt. You are a special human, Christopher.</span></span>
+          </span>
+        </button>
+      </section>
+      <p class="hint"><span>✦</span> Tap any photo to reveal its little message <span>✦</span></p>
+    </main>
+
+    <footer><span>♥</span> Merry First Christmas Together!</footer>
+  </div>
+  <script>
+    const dailyVerses = [
+      { reference: "Psalm 118:24", text: "This is the day which the Lord hath made; we will rejoice and be glad in it." },
+      { reference: "Proverbs 3:5", text: "Trust in the Lord with all thine heart; and lean not unto thine own understanding." },
+      { reference: "Matthew 5:9", text: "Blessed are the peacemakers: for they shall be called the children of God." },
+      { reference: "Psalm 46:10", text: "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth." },
+      { reference: "Philippians 4:13", text: "I can do all things through Christ which strengtheneth me." },
+      { reference: "Romans 8:28", text: "And we know that all things work together for good to them that love God, to them who are the called according to his purpose." },
+      { reference: "John 14:27", text: "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid." },
+      { reference: "Isaiah 40:31", text: "But they that wait upon the Lord shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint." },
+      { reference: "1 Peter 5:7", text: "Casting all your care upon him; for he careth for you." },
+      { reference: "Joshua 1:9", text: "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the Lord thy God is with thee whithersoever thou goest." },
+      { reference: "Psalm 37:4", text: "Delight thyself also in the Lord; and he shall give thee the desires of thine heart." },
+      { reference: "Matthew 6:34", text: "Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof." },
+      { reference: "Colossians 3:14", text: "And above all these things put on charity, which is the bond of perfectness." },
+      { reference: "Psalm 23:1", text: "The Lord is my shepherd; I shall not want." }
+    ];
+    const today = new Date();
+    const localDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000;
+    const verse = dailyVerses[localDay % dailyVerses.length];
+    document.querySelector("#verse-reference").textContent = verse.reference;
+    document.querySelector("#verse-text").textContent = verse.text;
+
+    document.querySelectorAll(".photo-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const isFlipped = card.classList.toggle("is-flipped");
+        card.setAttribute("aria-pressed", String(isFlipped));
+      });
+    });
+  </script>
+</body>
+</html>
